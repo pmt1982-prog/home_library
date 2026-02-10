@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeanLibrary | Minimalist Book Tracking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen pb-20">
+
+    <div id="auth-page" class="fixed inset-0 z-50 bg-white dark:bg-slate-900 flex flex-col items-center justify-center p-6 text-center">
+        <h1 class="text-4xl font-bold mb-2">LeanLibrary</h1>
+        <p class="text-slate-500 mb-8">Your physical collection, digitized.</p>
+        <button onclick="hideAuth()" class="w-full max-w-xs bg-indigo-600 text-white py-3 rounded-xl font-semibold mb-4">Continue with Google</button>
+        <button onclick="hideAuth()" class="text-sm text-slate-400">Skip for Demo</button>
+    </div>
+
+    <header class="p-6 flex justify-between items-center">
+        <div>
+            <h2 class="text-sm font-medium text-slate-500">Welcome back,</h2>
+            <h1 class="text-2xl font-bold">Alex Rivera</h1>
+        </div>
+        <button id="theme-toggle" class="p-2 rounded-full bg-slate-200 dark:bg-slate-800">
+            <i data-lucide="moon" class="w-5 h-5"></i>
+        </button>
+    </header>
+
+    <main id="app-content" class="px-6">
+        
+        <section id="view-dashboard" class="space-y-6">
+            <div class="bg-indigo-600 p-6 rounded-3xl text-white shadow-xl">
+                <h3 class="font-semibold mb-1">Currently Reading</h3>
+                <p class="text-indigo-100 text-sm mb-4">Project Hail Mary — Page 240 of 496</p>
+                <div class="w-full bg-indigo-400/30 h-2 rounded-full overflow-hidden">
+                    <div class="bg-white h-full" style="width: 48%"></div>
+                </div>
+                <div class="mt-4 flex justify-between items-end">
+                    <span class="text-2xl font-bold">48%</span>
+                    <button class="text-xs bg-white/20 px-3 py-1 rounded-full">Update Progress</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+                    <p class="text-xs text-slate-500 uppercase font-bold">Total Books</p>
+                    <p class="text-2xl font-bold">128</p>
+                </div>
+                <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+                    <p class="text-xs text-slate-500 uppercase font-bold">Wishlist</p>
+                    <p class="text-2xl font-bold">14</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-library" class="hidden space-y-4">
+            <div class="flex gap-2 mb-4">
+                <input type="text" placeholder="Search titles..." class="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2">
+                <button class="bg-slate-200 dark:bg-slate-800 p-2 rounded-xl"><i data-lucide="sliders-horizontal"></i></button>
+            </div>
+            <div id="book-list" class="grid grid-cols-2 gap-4">
+                </div>
+        </section>
+    </main>
+
+    <button onclick="toggleScanner()" class="fixed bottom-24 right-6 w-14 h-14 bg-indigo-600 text-white rounded-full shadow-2xl flex items-center justify-center z-40">
+        <i data-lucide="scan-barcode"></i>
+    </button>
+
+    <nav class="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-8 py-4 flex justify-between items-center z-40">
+        <button onclick="showView('dashboard')" class="nav-item text-indigo-600"><i data-lucide="layout-grid"></i></button>
+        <button onclick="showView('library')" class="nav-item text-slate-400"><i data-lucide="library"></i></button>
+        <button onclick="showView('stats')" class="nav-item text-slate-400"><i data-lucide="pie-chart"></i></button>
+        <button onclick="showView('settings')" class="nav-item text-slate-400"><i data-lucide="settings"></i></button>
+    </nav>
+
+    <div id="scanner-modal" class="fixed inset-0 bg-black z-50 hidden flex flex-col">
+        <div class="flex-1 flex items-center justify-center relative">
+            <div class="w-64 h-48 border-2 border-indigo-500 rounded-lg relative">
+                <div class="absolute inset-0 bg-indigo-500/10 animate-pulse"></div>
+            </div>
+            <button onclick="toggleScanner()" class="absolute top-10 right-10 text-white"><i data-lucide="x"></i></button>
+        </div>
+        <div class="bg-slate-900 p-8 rounded-t-3xl text-center">
+            <h3 class="text-white font-bold text-lg mb-2">Scanning ISBN...</h3>
+            <p class="text-slate-400 text-sm">Align the barcode within the frame</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
